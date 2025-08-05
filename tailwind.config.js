@@ -3,6 +3,15 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      colors: {
+        pearl: '#FDEFEF',
+        seashell: '#FFF5EE',
+        'soft-blush': '#FDE6E8',
+        lavender: '#E6E6FA',
+        coral: '#FF7F50',
+        teal: '#008080',
+        'warm-sand': '#F4A460',
+      },
       screens: {
         'xs': '475px',
       },

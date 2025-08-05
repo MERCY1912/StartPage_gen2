@@ -13,12 +13,12 @@ function App() {
   return (
     <LanguageProvider>
       <AuthProvider>
-        <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative overflow-hidden">
-          {/* Background gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-slate-900/60 to-black/40"></div>
+        <div className="min-h-screen bg-gradient-to-br from-pearl to-soft-blush relative overflow-hidden">
+          {/* Background gradient overlay - REMOVED */}
+          {/* <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-slate-900/60 to-black/40"></div> */}
           
-          {/* Particle animation background */}
-          <ParticleBackground />
+          {/* Particle animation background - DISABLED */}
+          {/* <ParticleBackground /> */}
           
           {/* Cursor trail effect */}
           <CursorTrail />

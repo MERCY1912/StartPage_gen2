@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Moon, Star, Zap, Send, Loader2, Cat, Copy, Check, CalendarDays, MessageSquareQuote, History, HelpCircle } from 'lucide-react';
+import { HeartHandshake, Sparkles, Wind, HeartPulse, Flower2, BookOpen, Send, Loader2, Cat, Copy, Check, HelpCircle } from 'lucide-react';
 import { UsageTracker, UsageData } from '../utils/usageTracker';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -17,52 +17,52 @@ interface Service {
 
 const getServices = (): Service[] => [
   {
-    id: 'dreams',
-    icon: Moon,
-    titleKey: 'interactive.services.dreams.title',
-    descriptionKey: 'interactive.services.dreams.description',
-    placeholderKey: 'interactive.services.dreams.placeholder'
+    id: 'clarity',
+    icon: HeartHandshake,
+    titleKey: 'interactive.services.clarity.title',
+    descriptionKey: 'interactive.services.clarity.description',
+    placeholderKey: 'interactive.services.clarity.placeholder'
   },
   {
-    id: 'horoscope',
-    icon: Star,
-    titleKey: 'interactive.services.horoscope.title',
-    descriptionKey: 'interactive.services.horoscope.description',
-    placeholderKey: 'interactive.services.horoscope.placeholder'
+    id: 'mirror',
+    icon: Sparkles,
+    titleKey: 'interactive.services.mirror.title',
+    descriptionKey: 'interactive.services.mirror.description',
+    placeholderKey: 'interactive.services.mirror.placeholder'
   },
   {
-    id: 'tarot',
-    icon: Zap,
-    titleKey: 'interactive.services.tarot.title',
-    descriptionKey: 'interactive.services.tarot.description',
-    placeholderKey: 'interactive.services.tarot.placeholder'
+    id: 'guidance',
+    icon: Wind,
+    titleKey: 'interactive.services.guidance.title',
+    descriptionKey: 'interactive.services.guidance.description',
+    placeholderKey: 'interactive.services.guidance.placeholder'
   },
   {
-    id: 'numerology',
-    icon: CalendarDays,
-    titleKey: 'interactive.services.numerology.title',
-    descriptionKey: 'interactive.services.numerology.description',
-    placeholderKey: 'interactive.services.numerology.placeholder'
+    id: 'reading',
+    icon: HeartPulse,
+    titleKey: 'interactive.services.reading.title',
+    descriptionKey: 'interactive.services.reading.description',
+    placeholderKey: 'interactive.services.reading.placeholder'
   },
   {
-    id: 'oracle',
-    icon: MessageSquareQuote,
-    titleKey: 'interactive.services.oracle.title',
-    descriptionKey: 'interactive.services.oracle.description',
-    placeholderKey: 'interactive.services.oracle.placeholder'
+    id: 'reflection',
+    icon: Flower2,
+    titleKey: 'interactive.services.reflection.title',
+    descriptionKey: 'interactive.services.reflection.description',
+    placeholderKey: 'interactive.services.reflection.placeholder'
   },
   {
-    id: 'regression',
-    icon: History,
-    titleKey: 'interactive.services.regression.title',
-    descriptionKey: 'interactive.services.regression.description',
-    placeholderKey: 'interactive.services.regression.placeholder'
+    id: 'journal',
+    icon: BookOpen,
+    titleKey: 'interactive.services.journal.title',
+    descriptionKey: 'interactive.services.journal.description',
+    placeholderKey: 'interactive.services.journal.placeholder'
   }
 ];
 
 export const InteractivePanel: React.FC = () => {
   const { t } = useLanguage();
-  const [selectedService, setSelectedService] = useState<string>('dreams');
+  const [selectedService, setSelectedService] = useState<string>('clarity');
   const [input, setInput] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [result, setResult] = useState<string>('');
@@ -133,15 +133,15 @@ export const InteractivePanel: React.FC = () => {
 
   const getWebhookUrl = (serviceId: string, meowModeEnabled: boolean = false): string => {
     const webhookUrls = {
-     dreams: meowModeEnabled ? import.meta.env.VITE_N8N_WEBHOOK_DREAMS_MEOW : import.meta.env.VITE_N8N_WEBHOOK_DREAMS,
-     horoscope: meowModeEnabled ? import.meta.env.VITE_N8N_WEBHOOK_HOROSCOPE_MEOW : import.meta.env.VITE_N8N_WEBHOOK_HOROSCOPE,
-     tarot: meowModeEnabled ? import.meta.env.VITE_N8N_WEBHOOK_TAROT_MEOW : import.meta.env.VITE_N8N_WEBHOOK_TAROT,
-     numerology: meowModeEnabled ? import.meta.env.VITE_N8N_WEBHOOK_NUMEROLOGY_MEOW : import.meta.env.VITE_N8N_WEBHOOK_NUMEROLOGY,
-     oracle: meowModeEnabled ? import.meta.env.VITE_N8N_WEBHOOK_ORACLE_MEOW : import.meta.env.VITE_N8N_WEBHOOK_ORACLE,
-     regression: meowModeEnabled ? import.meta.env.VITE_N8N_WEBHOOK_REGRESSION_MEOW : import.meta.env.VITE_N8N_WEBHOOK_REGRESSION,
+     clarity: meowModeEnabled ? import.meta.env.VITE_N8N_WEBHOOK_DREAMS_MEOW : import.meta.env.VITE_N8N_WEBHOOK_DREAMS,
+     mirror: meowModeEnabled ? import.meta.env.VITE_N8N_WEBHOOK_HOROSCOPE_MEOW : import.meta.env.VITE_N8N_WEBHOOK_HOROSCOPE,
+     guidance: meowModeEnabled ? import.meta.env.VITE_N8N_WEBHOOK_TAROT_MEOW : import.meta.env.VITE_N8N_WEBHOOK_TAROT,
+     reading: meowModeEnabled ? import.meta.env.VITE_N8N_WEBHOOK_NUMEROLOGY_MEOW : import.meta.env.VITE_N8N_WEBHOOK_NUMEROLOGY,
+     reflection: meowModeEnabled ? import.meta.env.VITE_N8N_WEBHOOK_ORACLE_MEOW : import.meta.env.VITE_N8N_WEBHOOK_ORACLE,
+     journal: meowModeEnabled ? import.meta.env.VITE_N8N_WEBHOOK_REGRESSION_MEOW : import.meta.env.VITE_N8N_WEBHOOK_REGRESSION,
     };
     
-    return webhookUrls[serviceId as keyof typeof webhookUrls] || webhookUrls.dreams;
+    return webhookUrls[serviceId as keyof typeof webhookUrls] || webhookUrls.clarity;
   };
 
   const sendToN8N = async (serviceId: string, userInput: string, tarotCardNames?: string[], meowModeEnabled?: boolean): Promise<string> => {
@@ -348,10 +348,10 @@ export const InteractivePanel: React.FC = () => {
       <section className="relative z-10 px-4 py-8 sm:py-12 lg:py-16 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-4xl mx-auto">
-            <div className="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-6 lg:p-8">
+            <div className="backdrop-blur-md bg-white/10 border-slate-200/20 rounded-3xl p-4 sm:p-6 lg:p-8">
               <div className="flex items-center justify-center space-x-2">
-                <Loader2 className="w-5 h-5 animate-spin text-purple-400" />
-                <span className="text-slate-300">Загрузка...</span>
+                <Loader2 className="w-5 h-5 animate-spin text-coral" />
+                <span className="text-slate-600">Loading...</span>
               </div>
             </div>
           </div>
@@ -366,7 +366,7 @@ export const InteractivePanel: React.FC = () => {
         {/* Input Panel */}
         <div className="max-w-4xl mx-auto">
           <form onSubmit={handleSubmit} className="space-y-6">
-            <div className={`backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-6 lg:p-8 relative overflow-hidden ${meowMode ? 'meow-mode-active' : ''}`}>
+            <div className={`backdrop-blur-md bg-white/30 border border-white/20 rounded-3xl p-4 sm:p-6 lg:p-8 relative overflow-hidden shadow-lg shadow-soft-blush/50 ${meowMode ? 'meow-mode-active' : ''}`}>
               {/* Мяу-режим огонек */}
               {meowMode && (
                 <div className="absolute inset-0 pointer-events-none">
@@ -374,28 +374,28 @@ export const InteractivePanel: React.FC = () => {
                 </div>
               )}
               
-              <h3 className="text-xl sm:text-2xl font-serif font-semibold text-white mb-4 sm:mb-6 text-center">
+              <h3 className="text-xl sm:text-2xl font-serif font-semibold text-slate-800 mb-4 sm:mb-6 text-center">
                 {t('interactive.title')}
               </h3>
               
               {/* Тумблер Мяу-режима */}
               <div className="flex items-center justify-center mb-4 sm:mb-6">
                 <div className="flex items-center space-x-3">
-                  <Cat className={`w-5 h-5 transition-colors duration-300 ${meowMode ? 'text-sky-400' : 'text-slate-400'}`} />
-                  <span className="text-sm text-slate-300">{t('interactive.meowMode')}</span>
+                  <Cat className={`w-5 h-5 transition-colors duration-300 ${meowMode ? 'text-coral' : 'text-slate-400'}`} />
+                  <span className="text-sm text-slate-500">{t('interactive.meowMode')}</span>
                   <div className="relative">
                     <button
                       type="button"
                       onMouseEnter={() => setShowMeowTooltip(true)}
                       onMouseLeave={() => setShowMeowTooltip(false)}
-                      className="text-slate-400 hover:text-slate-300 transition-colors duration-200"
+                      className="text-slate-400 hover:text-slate-500 transition-colors duration-200"
                     >
                       <HelpCircle className="w-4 h-4" />
                     </button>
                     {showMeowTooltip && (
-                      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-slate-800 border border-slate-600 rounded-lg text-xs text-slate-200 whitespace-nowrap shadow-lg z-50">
+                      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-600 whitespace-nowrap shadow-lg z-50">
                         {t('interactive.meowModeTooltip')}
-                        <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-slate-800"></div>
+                        <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-white"></div>
                       </div>
                     )}
                   </div>
@@ -407,8 +407,8 @@ export const InteractivePanel: React.FC = () => {
                       setResult(''); // Очищаем результат
                       setSelectedCards([]); // Очищаем выбранные карты
                     }}
-                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-sky-400/50 ${
-                      meowMode ? 'bg-sky-500' : 'bg-slate-600'
+                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-coral/50 ${
+                      meowMode ? 'bg-coral' : 'bg-slate-300'
                     }`}
                   >
                     <span
@@ -434,12 +434,12 @@ export const InteractivePanel: React.FC = () => {
                 {services.map((service) => {
                   const Icon = service.icon;
                   const colors = {
-                    dreams: 'from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600',
-                    horoscope: 'from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600',
-                    tarot: 'from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600',
-                    numerology: 'from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600',
-                    oracle: 'from-violet-500 to-purple-500 hover:from-violet-600 hover:to-purple-600',
-                    regression: 'from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600'
+                    clarity: 'from-soft-blush to-lavender hover:from-soft-blush/80 hover:to-lavender/80',
+                    mirror: 'from-coral to-warm-sand hover:from-coral/80 hover:to-warm-sand/80',
+                    guidance: 'from-teal-300 to-sky-300 hover:from-teal-400 hover:to-sky-400',
+                    reading: 'from-rose-300 to-pink-300 hover:from-rose-400 hover:to-pink-400',
+                    reflection: 'from-violet-300 to-purple-300 hover:from-violet-400 hover:to-purple-400',
+                    journal: 'from-amber-200 to-orange-200 hover:from-amber-300 hover:to-orange-300',
                   };
                   
                   return (
@@ -452,10 +452,10 @@ export const InteractivePanel: React.FC = () => {
                         setResult(''); // Очищаем результат
                         setSelectedCards([]); // Очищаем выбранные карты
                       }}
-                      className={`px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 transform hover:scale-105 flex items-center space-x-1 sm:space-x-2 ${
+                      className={`px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 transform hover:scale-105 flex items-center space-x-1 sm:space-x-2 ${
                         selectedService === service.id
-                          ? `bg-gradient-to-r ${colors[service.id as keyof typeof colors]} text-white shadow-lg`
-                          : 'bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white'
+                          ? `bg-gradient-to-r ${colors[service.id as keyof typeof colors]} text-white shadow-md`
+                          : 'bg-white/40 text-slate-700 hover:bg-white/60'
                       }`}
                     >
                       <Icon className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -466,7 +466,7 @@ export const InteractivePanel: React.FC = () => {
               </div>
               
               <div className="space-y-4">
-                <p className="text-slate-400 text-center text-xs sm:text-sm mb-4 px-2">
+                <p className="text-slate-600 text-center text-xs sm:text-sm mb-4 px-2">
                   {t(currentService.descriptionKey)}
                 </p>
                 
@@ -474,17 +474,17 @@ export const InteractivePanel: React.FC = () => {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={t(currentService.placeholderKey)}
-                  className="w-full h-24 sm:h-32 px-3 sm:px-4 py-2 sm:py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-400 resize-none focus:outline-none focus:ring-2 focus:ring-pink-400/50 focus:border-transparent backdrop-blur-sm text-sm sm:text-base"
+                  className="w-full h-24 sm:h-32 px-3 sm:px-4 py-2 sm:py-3 bg-white/50 border border-white/20 rounded-2xl text-slate-800 placeholder-slate-500 resize-none focus:outline-none focus:ring-2 focus:ring-coral/50 focus:border-transparent backdrop-blur-sm text-sm sm:text-base"
                   disabled={isLoading}
                 />
                 
                 <button
                   type="submit"
                   disabled={!input.trim() || isLoading || remaining === 0}
-                  className="relative w-full py-3 sm:py-4 px-4 sm:px-6 bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 text-white rounded-xl font-semibold text-base sm:text-lg disabled:opacity-50 disabled:cursor-not-allowed hover:from-purple-600 hover:via-pink-600 hover:to-blue-600 transition-all duration-200 transform hover:scale-[1.02] flex items-center justify-center space-x-2 shadow-lg shadow-pink-500/25 overflow-hidden group"
+                  className="relative w-full py-3 sm:py-4 px-4 sm:px-6 bg-gradient-to-r from-coral to-soft-blush text-white rounded-2xl font-semibold text-base sm:text-lg disabled:opacity-60 disabled:cursor-not-allowed hover:from-coral/90 hover:to-soft-blush/90 transition-all duration-300 transform hover:scale-[1.02] flex items-center justify-center space-x-2 shadow-lg shadow-coral/30 overflow-hidden group"
                 >
                   {/* Звёздная пыль эффект */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-300">
                     <div className="absolute top-2 left-4 w-1 h-1 bg-white rounded-full animate-pulse"></div>
                     <div className="absolute top-4 right-6 w-0.5 h-0.5 bg-yellow-300 rounded-full animate-ping" style={{ animationDelay: '0.5s' }}></div>
                     <div className="absolute bottom-3 left-8 w-1.5 h-1.5 bg-pink-300 rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
@@ -523,13 +523,13 @@ export const InteractivePanel: React.FC = () => {
 
           {/* Results */}
           {(isLoading || result || selectedCards.length > 0) && (
-            <div className="mt-6 sm:mt-8 backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-6 lg:p-8">
-              <h4 className="text-lg sm:text-xl font-semibold text-white mb-4">{t('interactive.results.title')}</h4>
+            <div className="mt-6 sm:mt-8 backdrop-blur-md bg-white/30 border border-white/20 rounded-3xl p-4 sm:p-6 lg:p-8">
+              <h4 className="text-lg sm:text-xl font-semibold text-slate-800 mb-4">{t('interactive.results.title')}</h4>
               
               {/* Отображение выбранных карт таро */}
               {selectedCards.length > 0 && (
                 <div className="mb-6">
-                  <h5 className="text-md font-medium text-purple-300 mb-3">{t('interactive.results.selectedCards')}</h5>
+                  <h5 className="text-md font-medium text-coral mb-3">{t('interactive.results.selectedCards')}</h5>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {selectedCards.map((card, index) => (
                       <div 
@@ -548,9 +548,9 @@ export const InteractivePanel: React.FC = () => {
                               target.src = `https://via.placeholder.com/200x350/4c1d95/ffffff?text=${encodeURIComponent(card.displayName)}`;
                             }}
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-purple-900/60 via-transparent to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                         </div>
-                        <p className="text-xs sm:text-sm text-slate-300 mt-2 font-medium">
+                        <p className="text-xs sm:text-sm text-slate-600 mt-2 font-medium">
                           {card.displayName}
                         </p>
                       </div>
@@ -561,14 +561,14 @@ export const InteractivePanel: React.FC = () => {
               
               {isLoading ? (
                 <div className="space-y-3">
-                  <div className="h-4 bg-gradient-to-r from-purple-400/20 via-pink-400/20 to-blue-400/20 rounded animate-pulse"></div>
-                  <div className="h-4 bg-gradient-to-r from-blue-400/20 via-emerald-400/20 to-purple-400/20 rounded animate-pulse"></div>
-                  <div className="h-4 bg-gradient-to-r from-pink-400/20 via-purple-400/20 to-blue-400/20 rounded w-3/4 animate-pulse"></div>
+                  <div className="h-4 bg-gradient-to-r from-coral/20 via-soft-blush/20 to-lavender/20 rounded animate-pulse"></div>
+                  <div className="h-4 bg-gradient-to-r from-lavender/20 via-teal-300/20 to-coral/20 rounded animate-pulse"></div>
+                  <div className="h-4 bg-gradient-to-r from-soft-blush/20 via-coral/20 to-lavender/20 rounded w-3/4 animate-pulse"></div>
                 </div>
               ) : result && (
                 <>
                   <div 
-                    className="text-slate-300 leading-relaxed text-sm sm:text-base prose prose-invert max-w-none"
+                    className="text-slate-700 leading-relaxed text-sm sm:text-base prose max-w-none"
                     dangerouslySetInnerHTML={{ __html: result }}
                   />
                   
@@ -576,12 +576,12 @@ export const InteractivePanel: React.FC = () => {
                   <div className="flex justify-center mt-4">
                     <button
                       onClick={handleCopyText}
-                      className="px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg text-slate-300 hover:text-white transition-all duration-200 flex items-center space-x-2 text-sm"
+                      className="px-4 py-2 bg-white/20 hover:bg-white/40 border border-slate-300/40 rounded-lg text-slate-600 hover:text-slate-800 transition-all duration-200 flex items-center space-x-2 text-sm"
                     >
                       {copySuccess ? (
                         <>
-                          <Check className="w-4 h-4 text-green-400" />
-                          <span className="text-green-400">{t('interactive.buttons.copied')}</span>
+                          <Check className="w-4 h-4 text-green-500" />
+                          <span className="text-green-500">{t('interactive.buttons.copied')}</span>
                         </>
                       ) : (
                         <>

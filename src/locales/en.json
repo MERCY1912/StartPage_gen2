@@ -29,45 +29,45 @@
     "terms": "Terms of Service"
   },
   "interactive": {
-    "title": "Choose Your Mystical Path",
+    "title": "How can I support you today?",
     "meowMode": "Enable Meow Mode",
     "meowModeTooltip": "Meow mode activates a fluffy fortune-telling cat: it purrs, hisses, and predicts fate with a tailed character.",
     "atmosphereMode": "Atmosphere",
     "atmosphereModeTooltip": "Enables mystical background music to create an atmosphere of ancient rituals and magical practices.",
     "services": {
-      "dreams": {
-        "title": "Dream Interpretation",
-        "description": "Reveal hidden meanings and symbols in your dreams through AI analysis.",
-        "placeholder": "Describe your dream in detail... What did you see, feel, or experience?"
+      "clarity": {
+        "title": "Emotional Clarity",
+        "description": "Gain insight into your feelings. Describe a situation or emotion, and receive a gentle, clarifying perspective.",
+        "placeholder": "Tell me what's on your mind... How are you feeling right now?"
       },
-      "horoscope": {
-        "title": "Personal Horoscope",
-        "description": "Get personalized astrological insights based on your birth data.",
-        "placeholder": "Provide your birth date, time, location, or any other personal information for a personalized reading..."
+      "mirror": {
+        "title": "Self-Worth Mirror",
+        "description": "Receive affirmations and reflections on your inner strength. Share your current state to see your beauty mirrored back to you.",
+        "placeholder": "What's your current mood? Let's find the strength and beauty in it..."
       },
-      "tarot": {
-        "title": "Tarot Reading",
-        "description": "Receive guidance through mystical tarot card interpretations.",
-        "placeholder": "Ask a specific question or describe a situation you need advice about..."
+      "guidance": {
+        "title": "Intuitive Guidance",
+        "description": "Tap into your inner wisdom. Ask for daily advice from your higher self on any aspect of your life.",
+        "placeholder": "What guidance do you seek today for your heart, mind, or spirit?"
       },
-      "numerology": {
-        "title": "Numerology",
-        "description": "Discover the mysteries of numbers in your life through birth date and name analysis.",
-        "placeholder": "Enter your full name and birth date (e.g., John Smith, March 15, 1990)..."
+      "reading": {
+        "title": "Love & Energy Reading",
+        "description": "Explore the energy of your relationships and personal aura. Ask about love, friendships, or your own energetic state.",
+        "placeholder": "Ask about a relationship, a connection, or simply for a reading of your current energy..."
       },
-      "oracle": {
-        "title": "Oracle Question",
-        "description": "Receive wise answers from an ancient oracle on any life question.",
-        "placeholder": "Formulate your question about love, work, future, or any other area of life..."
+      "reflection": {
+        "title": "Cycle Reflection",
+        "description": "Reflect on your menstrual or moon cycle to understand its connection to your mood and energy patterns.",
+        "placeholder": "Where are you in your cycle? How is your energy and mood? Let's explore the patterns..."
       },
-      "regression": {
-        "title": "Past Life Regression",
-        "description": "Discover memories from past incarnations and their connection to the present.",
-        "placeholder": "Describe yourself, your life, interests, or simply write 'show me my past life'..."
+      "journal": {
+        "title": "Soul Journal",
+        "description": "Receive reflective writing prompts for self-discovery and personal growth. A gentle space for your thoughts.",
+        "placeholder": "Ask for a prompt to guide your journaling today..."
       }
     },
     "buttons": {
-      "submit": "Reveal Meanings",
+      "submit": "Begin",
       "loading": "Consulting the cosmos...",
       "loadingMessages": [
         "Consulting the cosmos...",
